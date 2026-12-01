@@ -13,6 +13,8 @@ format:
     controls: true
     titel-qr: "https://uni-tuebingen.de"   # QR-Code statt Titelbild
     # title-image: "../test.png"
+filters:
+  - typst-render
 ---
 
 ```{r}
@@ -36,6 +38,15 @@ ut_palette <- c(
 )
 scale_colour_ut <- function(...) scale_colour_manual(values = unname(ut_palette), ...)
 scale_fill_ut <- function(...) scale_fill_manual(values = unname(ut_palette), ...)
+
+# for typst-render extension
+knitr::knit_engines$set(typst = function(options) {
+  knitr::asis_output(paste0(
+    "\n```{.typst-render-cell}\n",
+    paste(options[["code"]], collapse = "\n"),
+    "\n```\n"
+  ))
+})
 ```
 
 # Kapiteltrennseite
@@ -98,4 +109,11 @@ render aufgaben/swisscapital.qmd`), bevor bzw. während die Folien gerendert wer
 
 ```{=html}
 <iframe src="aufgaben/swisscapital.html" title="Quizfrage"></iframe>
+```
+
+# Typst Abbildung
+## Typst Abbildung
+
+```{typst}
+#circle(radius: 1cm, fill: rgb(165, 30, 55))
 ```
